@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>TechRe • Challenge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content="TechRe Challenge — Campanha sobre descarte de lixo eletrônico (Chipi, ChipiCleaner, Marketing, Instalação Imersiva, Pontos de Coleta).">
+
+  <!-- Fontes com estética gótica/clássica -->
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cinzel:wght@400;600;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== Tema GÓTICO minimalista ====== */
+    :root{
+      --bg:#0a0a0b;
+      --bg2:#0e0b12;
+      --ink:#eee9e3;
+      --muted:#b8b1a9;
+      --blood:#b90e2a;     /* vermelho profundo */
+      --amethyst:#5c2b6d;  /* roxo profundo  */
+      --edge:#1b161d;
+      --iron:#241f26;
+      --panel:#0d0b10;
+      --card:#110f14;
+      --soft:rgba(255,255,255,.05);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(92,43,109,.25) 0%, transparent 60%),
+        radial-gradient(900px 600px at -10% 10%, rgba(185,14,42,.22) 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      font-family:"IM Fell English", serif;
+    }
+    a{color:inherit}
+    .container{max-width:1080px; margin:0 auto; padding:0 20px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(6px);
+      background:linear-gradient(180deg, rgba(13,11,16,.85), rgba(13,11,16,.65));
+      border-bottom:1px solid var(--edge);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{
+      font-family:"UnifrakturCook", cursive;
+      font-size:28px; letter-spacing:.5px;
+      text-shadow:0 2px 0 rgba(0,0,0,.6), 0 8px 24px rgba(185,14,42,.2);
+    }
+    .menu{display:flex; gap:16px; font-size:14px}
+    .menu a{
+      text-decoration:none; opacity:.9; padding:8px 10px; border-radius:10px; border:1px solid transparent;
+    }
+    .menu a:hover{opacity:1; border-color:#3c1a44; background:#0e0b12}
+
+    .hero{
+      padding:56px 0 24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)),
+        radial-gradient(900px 380px at 50% -10%, rgba(185,14,42,.12), transparent 60%);
+      border-bottom:1px solid var(--edge);
+    }
+    .title{
+      font-family:"UnifrakturCook", cursive;
+      font-size:clamp(34px, 6vw, 62px); line-height:1; margin:0 0 8px;
+    }
+    .subtitle{color:var(--muted); margin:6px 0 0; max-width:70ch}
+    .divider{
+      --h:14px; margin:18px 0 6px; height:var(--h); position:relative;
+    }
+    .divider::before, .divider::after{
+      content:""; position:absolute; top:calc(var(--h)/2 - 1px); height:2px;
+      width:40%; background:linear-gradient(90deg, transparent, #3f0d15 30%, #5c2b6d 70%, transparent);
+    }
+    .divider::before{ left:0 } .divider::after{ right:0 }
+    .sigil{
+      width:40px; height:40px; margin:0 auto; display:grid; place-items:center;
+      border:1px solid var(--edge); border-radius:50%;
+      background:radial-gradient(circle at 50% 55%, rgba(185,14,42,.18), rgba(92,43,109,.25) 55%, transparent 62%);
+      box-shadow:0 0 24px rgba(185,14,42,.35), inset 0 0 18px rgba(0,0,0,.6);
+      font-family:"Cinzel", serif; font-weight:800;
+    }
+
+    section{scroll-margin-top:84px; padding:32px 0; border-bottom:1px solid var(--edge)}
+    h2{
+      font-family:"Cinzel", serif; letter-spacing:.6px; margin:0 0 6px;
+      font-size:clamp(22px, 3.2vw, 30px);
+    }
+    .lead{color:var(--muted); margin:2px 0 14px; max-width:70ch}
+
+    .grid{display:grid; gap:14px}
+    .cols-2{grid-template-columns:1fr}
+    @media (min-width:860px){ .cols-2{grid-template-columns:1fr 1fr} }
+
+    .card{
+      background:linear-gradient(180deg, var(--card), var(--panel));
+      border:1px solid var(--edge); border-radius:16px; padding:16px;
+      box-shadow:inset 0 1px 0 var(--soft);
+    }
+    .list{margin:8px 0 0; padding-left:20px}
+    .list li{margin:4px 0}
+    .tag{
+      display:inline-block; padding:6px 10px; border:1px solid var(--edge);
+      border-radius:999px; font-size:12px; margin:2px 6px 0 0; background:#0c0a0e;
+    }
+
+    .pill{
+      display:inline-block; padding:8px 12px; border-radius:12px;
+      border:1px solid var(--edge); background:#0d0b10; font-weight:600; text-decoration:none;
+    }
+    .pill:hover{background:#131018}
+
+    footer{padding:24px 0 40px; color:var(--muted); text-align:center}
+
+    /* Link âncora suave */
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body>
+  <!-- Navegação -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">TechRe</div>
+      <div class="menu" aria-label="Navegação principal">
+        <a href="#equipe">Equipe</a>
+        <a href="#mascote">Mascote</a>
+        <a href="#jogo">Jogo</a>
+        <a href="#marketing">Marketing</a>
+        <a href="#instalacao">Instalação</a>
+        <a href="#coleta">Pontos de Coleta</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <h1 class="title">Challenge — TechRe</h1>
+      <p class="subtitle">
+        Conheça a identidade da campanha sobre descarte de lixo eletrônico: <strong>Chipi</strong> (mascote),
+        <strong>ChipiCleaner</strong> (jogo digital), <strong>Marketing</strong> (Instagram/YouTube),
+        <strong>Instalação Imersiva</strong> e <strong>Pontos de Coleta</strong>.
+      </p>
+      <div class="divider"><div class="sigil">†</div></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Equipe -->
+    <section id="equipe">
+      <div class="container">
+        <h2>Equipe</h2>
+        <p class="lead">Integrantes responsáveis pela campanha TechRe.</p>
+        <div class="grid cols-2">
+          <div class="card">
+            <strong>Eduarda Bulhões</strong>
+          </div>
+          <div class="card">
+            <strong>Giovanna Santi</strong>
+          </div>
+          <div class="card">
+            <strong>Manuela Fantoli</strong>
+          </div>
+          <div class="card">
+            <strong>Nathália Arisa</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mascote -->
+    <section id="mascote">
+      <div class="container">
+        <h2>1. Mascote — Chipi</h2>
+        <p class="lead">
+          Chipi é um mascote carismático criado para gerar conexão emocional e instantânea com o público.
+          O personagem irá interagir com as pessoas e foi concebido a partir de produtos das marcas Britânia e Philco.
+        </p>
+        <div class="grid cols-2">
+          <div class="card">
+            <strong>Componentes inspirados</strong>
+            <ul class="list">
+              <li>Caixa de som</li>
+              <li>Teclado</li>
+              <li>Air Fryer</li>
+              <li>Robô Aspirador</li>
+              <li>Hélice de Ventilador</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>Objetivo</strong>
+            <p style="margin:8px 0 0">
+              Encantar, educar e despertar interesse pelo tema do descarte correto de e-lixo,
+              conduzindo o público às demais ações da campanha.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jogo Digital -->
+    <section id="jogo">
+      <div class="container">
+        <h2>2. Jogo Digital — ChipiCleaner</h2>
+        <p class="lead">
+          Um jogo lúdico para ensinar e conscientizar sobre o descarte do lixo eletrônico,
+          com <strong>fases novas todos os dias</strong>.
+        </p>
+        <div class="grid cols-2">
+          <div class="card">
+            <strong>Conceito</strong>
+            <p style="margin:8px 0 0">
+              Mecânicas acessíveis, progressão diária e desafios temáticos de reciclagem e
+              separação de resíduos eletrônicos.
+            </p>
+          </div>
+          <div class="card">
+            <strong>Status</strong>
+            <p style="margin:8px 0 0">Protótipo em desenvolvimento.</p>
+            <a class="pill" href="#" aria-disabled="true" onclick="event.preventDefault()">Ver protótipo (em breve)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marketing -->
+    <section id="marketing">
+      <div class="container">
+        <h2>3. Marketing</h2>
+        <p class="lead">Estratégias focadas em Instagram e YouTube para ampliar o alcance e engajamento.</p>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <strong>Instagram</strong>
+            <ul class="list">
+              <li>Postagens informativas</li>
+              <li>Carrossel</li>
+              <li>Cultura pop, assuntos em alta e memes atuais</li>
+              <li>Protótipo de Reels</li>
+              <li>Parcerias com creators: <span class="tag">@oifrancine</span> <span class="tag">@pedroloos</span> <span class="tag">@nextleveldj1</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <strong>YouTube</strong>
+            <ul class="list">
+              <li>Vídeos informativos e documentários sobre lixo eletrônico</li>
+              <li>Protótipos de vídeo</li>
+              <li>Participação do mascote</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instalação Imersiva -->
+    <section id="instalacao">
+      <div class="container">
+        <h2>4. Instalação Imersiva</h2>
+        <p class="lead">
+          Instalações artísticas temporárias que atraem o público por obras feitas de lixo eletrônico.
+          Ao entrar para ver o “belo”, o visitante se depara com a realidade dos impactos do descarte incorreto.
+        </p>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <strong>Referências e conceito</strong>
+            <ul class="list">
+              <li>Inspirado na <em>Loja de Inconveniência</em></li>
+              <li>Arte de <em>Bordalo II</em></li>
+            </ul>
+            <p style="margin:8px 0 0">
+              Ambiente interno repleto de e-lixo, com dados sobre impactos ambientais e na saúde humana.
+            </p>
+          </div>
+
+          <div class="card">
+            <strong>Elementos da experiência</strong>
+            <ul class="list">
+              <li>Telão com vídeos e realidade virtual</li>
+              <li>Banners informativos</li>
+              <li>Ponto de coleta Ambipar</li>
+              <li>Estátua decorativa “instagramável”</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pontos de Coleta -->
+    <section id="coleta">
+      <div class="container">
+        <h2>5. Pontos de Coleta</h2>
+        <p class="lead">
+          Pontos de coleta espalhados pela cidade para tornar o descarte correto do lixo eletrônico mais acessível.
+          A ideia é ter, no próprio site da Ambipar, uma aba com busca por região.
+        </p>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <strong>Busca simulada</strong>
+            <p style="margin:8px 0 6px">Selecione sua região (exemplo estático):</p>
+            <div class="grid" style="grid-template-columns:1fr 1fr; gap:10px">
+              <select style="padding:10px; border-radius:10px; background:#0c0a0e; color:var(--ink); border:1px solid var(--edge)">
+                <option>SP</option>
+              </select>
+              <select style="padding:10px; border-radius:10px; background:#0c0a0e; color:var(--ink); border:1px solid var(--edge)">
+                <option>São Paulo</option>
+              </select>
+            </div>
+
+            <div class="card" style="margin-top:10px">
+              <strong>Bairro XXXX</strong><br/>
+              Endereço XXXX — Descrição XXXX<br/>
+              <small class="muted">Materiais recebidos: XXXXX</small>
+            </div>
+
+            <div class="card" style="margin-top:10px">
+              <strong>Bairro YYYY</strong><br/>
+              Endereço YYYY — Descrição YYYY<br/>
+              <small class="muted">Materiais recebidos: XXXXX</small>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong>Como seria na prática</strong>
+            <p style="margin:8px 0 0">
+              A aba “Pontos de Coleta” no site da Ambipar permitiria pesquisar por estado, cidade ou bairro,
+              mostrando endereços e materiais aceitos, sem exigir instalar apps.
+            </p>
+            <a class="pill" href="#" aria-disabled="true" onclick="event.preventDefault()">Ver mapa (conceitual)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>OBRIGADA!</div>
+      <div style="margin-top:6px; font-size:12px">© TechRe — Campanha de conscientização sobre o descarte de lixo eletrônico.</div>
+    </div>
+  </footer>
+</body>
+</html>
